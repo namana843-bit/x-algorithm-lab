@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X Algorithm Lab: test your post</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>X Algorithm Lab</h1>
+<p>Compare post drafts against what X's open-source ranking code says it rewards, and log how your real posts do. Nothing is posted anywhere. No virality guarantee.</p></header>
+<main>
+<section class="card"><h2>1. Score a draft</h2>
+<textarea id="draft" rows="6" placeholder="Paste your post draft here..."></textarea>
+<div class="row"><label><input type="checkbox" id="media"> Has image or video</label>
+<label><input type="checkbox" id="link"> Has external link</label></div>
+<button id="score">Score draft</button>
+<div id="result" hidden>
+<div class="big"><span id="total">0</span><small>/100 draft score (heuristic)</small></div>
+<ul id="checks"></ul></div>
+<p class="note">The score is a rule-of-thumb checklist built from the signals below. It is not X's real score and can't predict reach.</p></section>
+
+<section class="card"><h2>2. What the ranking pipeline does</h2>
+<ol class="steps">
+<li><b>Candidate sourcing.</b> Posts from people you follow (in-network) and posts found by similarity (out-of-network).</li>
+<li><b>Light ranking.</b> A fast model keeps the likely-relevant candidates.</li>
+<li><b>Heavy ranking.</b> A neural network predicts the chance you will like, reply, repost, click, spend time, or negatively react.</li>
+<li><b>Filters and mixing.</b> Blocked or muted authors, repeated authors and negative-feedback posts are pushed down; ads and suggestions are mixed in.</li></ol>
+<p class="note">Source: github.com/twitter/the-algorithm and the-algorithm-ml (published snapshot). Exact current per-action weights are not in the public code, so the weights below are yours to edit.</p></section>
+
+<section class="card"><h2>3. Signal weights (editable, illustrative)</h2>
+<p class="note">These weights drive the log comparison in section 4. Change them to match what you believe matters.</p>
+<table id="weights"></table></section>
+
+<section class="card"><h2>4. Log your real posts</h2>
+<div class="grid">
+<input id="ptitle" placeholder="Post label"><input id="imp" type="number" min="0" placeholder="Impressions">
+<input id="lk" type="number" min="0" placeholder="Likes"><input id="rp" type="number" min="0" placeholder="Replies">
+<input id="rt" type="number" min="0" placeholder="Reposts"><input id="bm" type="number" min="0" placeholder="Bookmarks"></div>
+<button id="add">Add to log</button> <button id="clear" class="ghost">Clear log</button>
+<table id="log"></table>
+<p class="note">Saved only in this browser (localStorage). Engagement score = weighted engagements per 1,000 impressions.</p></section>
+</main>
+<script src="app.js"></script></body></html>
